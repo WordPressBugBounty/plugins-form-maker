@@ -3,7 +3,7 @@ Contributors: webdorado,10web,wdsupport,formmakersupport
 Tags:  form, form builder, contact form, survey, form manager
 Requires at least: 4.6
 Tested up to: 7.0
-Stable tag: 1.15.51
+Stable tag: 1.15.52
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -557,6 +557,9 @@ Where **{{field_id}}** is the ID of the field you wish to prefill. Also, **{{par
 
 
 == Changelog ==
+
+= 1.15.52 =
+* Fixed: Security issue (unauthenticated access to and submission of unpublished forms via current_id / wdform_id preview parameters).
 
 = 1.15.51 =
 * Fixed: Security issues (stored XSS via Submissions map-link query-parameter injection and country popup field_id; stored XSS via disabled_fields type-index shift into star rating img src).

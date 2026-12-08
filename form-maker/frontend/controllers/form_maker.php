@@ -19,7 +19,7 @@ class FMControllerForm_maker {
   public function __construct() {
     $queried_obj = get_queried_object();
     // check is custom post type in review page.
-    if ($queried_obj && isset($queried_obj->post_type) && $queried_obj->post_type == 'form-maker' && $queried_obj->post_name == 'preview') {
+    if ($queried_obj && isset($queried_obj->post_type) && $queried_obj->post_type == 'form-maker' && $queried_obj->post_name == 'preview' && current_user_can('manage_options')) {
       $this->form_preview = true;
     }
     require_once WDFMInstance(self::PLUGIN)->plugin_dir . "/frontend/models/form_maker.php";

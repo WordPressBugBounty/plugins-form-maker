@@ -97,7 +97,7 @@ class FMModelForm_maker {
 
     $row = WDW_FM_Library::convert_json_options_to_old( $row, 'form_options' );
     //we use current_id parameter on form submit with ajax
-    $form_preview = ( WDW_FM_Library(self::PLUGIN)->get('wdform_id') == $id || WDW_FM_Library(self::PLUGIN)->get('current_id') == $id ) ? TRUE : FALSE;
+    $form_preview = current_user_can( 'manage_options' ) && ( WDW_FM_Library(self::PLUGIN)->get('wdform_id') == $id || WDW_FM_Library(self::PLUGIN)->get('current_id') == $id );
     if ( !$form_preview && !$row->published ) {
       // If the form has been unpublished.
       if ( current_user_can( 'manage_options' ) ) {
