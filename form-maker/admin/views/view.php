@@ -184,8 +184,9 @@ class FMAdminView {
   protected function pagination($page_url = '', $total = 0, $items_per_page = 20) {
     $page_number = WDW_FM_Library(self::PLUGIN)->get('paged', 1, 'intval');
     $search = WDW_FM_Library(self::PLUGIN)->get('s', '');
-    $orderby = WDW_FM_Library(self::PLUGIN)->get('orderby', '');
+    $orderby = WDW_FM_Library(self::PLUGIN)->get('orderby', '', 'sanitize_key');
     $order = WDW_FM_Library(self::PLUGIN)->get('order', '');
+    $order = in_array( strtolower( $order ), array( 'asc', 'desc' ), true ) ? strtolower( $order ) : '';
 	$url_arg = array();
 	if( !empty($search) ) {
 		$url_arg['s'] = $search;
@@ -228,8 +229,8 @@ class FMAdminView {
         }
         else {
           ?>
-          <a href="<?php echo add_query_arg(array('paged' => 1), $page_url); ?>" class="first-page button"><span class="screen-reader-text"><?php _e('First page', WDFMInstance(self::PLUGIN)->prefix); ?></span><span aria-hidden="true">«</span></a>
-          <a href="<?php echo add_query_arg(array('paged' => ($page_number == 1 ? 1 : ($page_number - 1))), $page_url); ?>" class="previous-page button"><span class="screen-reader-text"><?php _e('Previous page', WDFMInstance(self::PLUGIN)->prefix); ?></span><span aria-hidden="true">‹</span></a>
+          <a href="<?php echo esc_url( add_query_arg(array('paged' => 1), $page_url) ); ?>" class="first-page button"><span class="screen-reader-text"><?php _e('First page', WDFMInstance(self::PLUGIN)->prefix); ?></span><span aria-hidden="true">«</span></a>
+          <a href="<?php echo esc_url( add_query_arg(array('paged' => ($page_number == 1 ? 1 : ($page_number - 1))), $page_url) ); ?>" class="previous-page button"><span class="screen-reader-text"><?php _e('Previous page', WDFMInstance(self::PLUGIN)->prefix); ?></span><span aria-hidden="true">‹</span></a>
           <?php
         }
         ?>
@@ -250,8 +251,8 @@ class FMAdminView {
         }
         else {
           ?>
-          <a href="<?php echo add_query_arg(array('paged' => ($page_number >= $pages_count ? $pages_count : ($page_number + 1))), $page_url); ?>" class="next-page button"><span class="screen-reader-text"><?php _e('Next page', WDFMInstance(self::PLUGIN)->prefix); ?></span><span aria-hidden="true">›</span></a>
-          <a href="<?php echo add_query_arg(array('paged' => $pages_count), $page_url); ?>" class="last-page button"><span class="screen-reader-text"><?php _e('Last page', WDFMInstance(self::PLUGIN)->prefix); ?></span><span aria-hidden="true">»</span></a>
+          <a href="<?php echo esc_url( add_query_arg(array('paged' => ($page_number >= $pages_count ? $pages_count : ($page_number + 1))), $page_url) ); ?>" class="next-page button"><span class="screen-reader-text"><?php _e('Next page', WDFMInstance(self::PLUGIN)->prefix); ?></span><span aria-hidden="true">›</span></a>
+          <a href="<?php echo esc_url( add_query_arg(array('paged' => $pages_count), $page_url) ); ?>" class="last-page button"><span class="screen-reader-text"><?php _e('Last page', WDFMInstance(self::PLUGIN)->prefix); ?></span><span aria-hidden="true">»</span></a>
           <?php
         }
         ?>

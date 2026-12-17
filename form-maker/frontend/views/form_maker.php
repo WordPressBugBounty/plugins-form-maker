@@ -150,8 +150,8 @@ class FMViewForm_maker {
       Cookie_fm::getCookieByKey($form_id, 'fm_hide_form_after_submit', true);
       $fm_hide_form_after_submit = 1;
     }
-    $form_maker_front_end .= '<input type="hidden" id="fm_page_id' . $form_id . '" value="' . $fm_page_id . '" name="fm_page_id' . $form_id . '" />';
-    $form_maker_front_end .= '<input type="hidden" id="fm_current_post_type' . $form_id . '" value="' . $fm_current_post_type . '" name="fm_current_post_type' . $form_id . '" />';
+    $form_maker_front_end .= '<input type="hidden" id="fm_page_id' . $form_id . '" value="' . esc_attr( $fm_page_id ) . '" name="fm_page_id' . $form_id . '" />';
+    $form_maker_front_end .= '<input type="hidden" id="fm_current_post_type' . $form_id . '" value="' . esc_attr( $fm_current_post_type ) . '" name="fm_current_post_type' . $form_id . '" />';
     $form_maker_front_end .= '<input type="hidden" id="counter' . $form_id . '" value="' . $row->counter . '" name="counter' . $form_id . '" />';
     $form_maker_front_end .= '<input type="hidden" id="Itemid' . $form_id . '" value="" name="Itemid' . $form_id . '" />';
     $form_maker_front_end .= '<input type="hidden" id="fm_shake' . $form_id . '" value="'. ((isset($form_theme['OPShake']) && $form_theme['OPShake'] == 'no') ? 0 : 1) .'" name="fm_shake' . $form_id . '" />';

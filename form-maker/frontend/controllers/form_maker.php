@@ -89,7 +89,7 @@ class FMControllerForm_maker {
       $current_post_type = 'homepage' == $page_id ? 'home' : get_post_type($page_id);
       if ( !empty(WDW_FM_Library(self::PLUGIN)->get('fm_page_id')) && !empty(WDW_FM_Library(self::PLUGIN)->get('fm_current_post_type')) ) {
         $page_id = WDW_FM_Library(self::PLUGIN)->get('fm_page_id', '', 'intval');
-        $current_post_type = WDW_FM_Library(self::PLUGIN)->get('fm_current_post_type');
+        $current_post_type = WDW_FM_Library(self::PLUGIN)->get('fm_current_post_type', '', 'sanitize_key');
       }
       $result['fm_page_id'] = $page_id;
       $result['fm_current_post_type'] = $current_post_type;
@@ -156,7 +156,7 @@ class FMControllerForm_maker {
             if ( !empty(WDW_FM_Library(self::PLUGIN)->get('fm_page_id')) && !empty(WDW_FM_Library(self::PLUGIN)->get('fm_current_post_type')) ) {
               $after_ajax_submit = true;
               $page_id = WDW_FM_Library(self::PLUGIN)->get('fm_page_id', '', 'intval');
-              $current_post_type = WDW_FM_Library(self::PLUGIN)->get('fm_current_post_type');
+              $current_post_type = WDW_FM_Library(self::PLUGIN)->get('fm_current_post_type', '', 'sanitize_key');
             }
 
             if (is_singular() || 'home' == $current_post_type) {
